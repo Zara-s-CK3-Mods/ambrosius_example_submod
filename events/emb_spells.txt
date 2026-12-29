@@ -1,0 +1,71 @@
+﻿namespace = emb_spells
+
+# Mystery of the Gale (Prowess): the casting event
+emb_spells.1 = {
+	type = character_event
+	window = zz_valyria_magic_character_event
+	title = zz_valyria_magic_emb_storm_magic.emb_gale.t
+	desc = zz_valyria_magic_emb_storm_magic.emb_gale.desc
+	theme = university
+	override_background = {
+		reference = zz_air_magic
+	}
+	lower_left_portrait = root
+	lower_right_portrait = {
+		character = scope:secondary_recipient
+	}
+	lower_center_portrait = scope:recipient
+
+	option = {
+		name = zz_valyria_magic_emb_storm_magic.emb_gale.opt.a
+		hidden_effect = {
+			zz_valyria_addon_cast_deferred_effect = { STEP = emb_spells.1001 }
+		}
+	}
+	option = {
+		name = zz_valyria_magic_emb_storm_magic.emb_gale.opt.z
+	}
+}
+# Learns the spell, or casts it
+emb_spells.1001 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		zz_valyria_spell_step_effect = { MAGIC = emb_storm NUMBER = emb_gale }
+	}
+}
+
+# Mystery of Kindled Courage (Martial): the casting event
+emb_spells.2 = {
+	type = character_event
+	window = zz_valyria_magic_character_event
+	title = zz_valyria_magic_fire_magic.emb_courage.t
+	desc = zz_valyria_magic_fire_magic.emb_courage.desc
+	theme = university
+	override_background = {
+		reference = zz_fire_magic
+	}
+	lower_left_portrait = root
+	lower_right_portrait = {
+		character = scope:secondary_recipient
+	}
+	lower_center_portrait = scope:recipient
+
+	option = {
+		name = zz_valyria_magic_fire_magic.emb_courage.opt.a
+		hidden_effect = {
+			zz_valyria_addon_cast_deferred_effect = { STEP = emb_spells.1002 }
+		}
+	}
+	option = {
+		name = zz_valyria_magic_fire_magic.emb_courage.opt.z
+	}
+}
+# Learns the spell, or casts it
+emb_spells.1002 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		zz_valyria_spell_step_effect = { MAGIC = fire NUMBER = emb_courage }
+	}
+}

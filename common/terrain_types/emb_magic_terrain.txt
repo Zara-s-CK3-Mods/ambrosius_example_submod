@@ -1,0 +1,10 @@
+﻿# Never on the map: it gives the game the dummy modifier zz_emb_storm_magic_holding_construction_piety_cost,
+# with which items, traits and so on can speed up or slow down learning Storm Magic
+zz_emb_storm_magic = {
+	color = hsv { 0.1 0.5 0.8 }
+	travel_danger_color = hsv { 0.1 0.5 0.8 }
+	travel_danger_score = 10
+	provision_cost = 25
+	county_fertility = 30
+	audio_parameter = 1.0
+}

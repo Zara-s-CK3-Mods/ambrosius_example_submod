@@ -1,0 +1,87 @@
+﻿# Storm Magic skill, as the windows show it
+zz_valyria_emb_storm_magic_stat_gui = {
+	value = 0
+	if = {
+		limit = {
+			exists = this
+			has_variable_map = zz_valyria_school_skills
+			is_key_in_variable_map = {
+				name = zz_valyria_school_skills
+				target = flag:emb_storm_magic
+			}
+		}
+		add = "variable_map(zz_valyria_school_skills|flag:emb_storm_magic)"
+	}
+}
+
+# How fast Storm Magic is learned: "value" is the school's own speed, and the dummy modifiers add to it until 100 skill
+zz_valyria_emb_storm_magic_gain_rate = {
+	value = 1
+	if = {
+		limit = { zz_valyria_emb_storm_magic_stat_gui < 100 }
+		add = "modifier_value(zz_emb_storm_magic_holding_construction_piety_cost)"
+		add = "modifier_value(zz_all_schools_holding_construction_piety_cost)"
+	}
+	min = 0
+}
+
+# Strength of the school's spells: the potency of the scroll, or else the caster's skill
+zz_valyria_magic_emb_storm_magic_base_value = {
+	scope:secondary_recipient = {
+		if = {
+			limit = { var:casttype ?= flag:scroll }
+			value = var:cast_potency
+		}
+		else = {
+			value = zz_valyria_emb_storm_magic_stat_gui
+		}
+	}
+}
+
+# Mystery of the Gale (Prowess)
+zz_valyria_magic_emb_storm_magic_emb_gale_cost = {
+	value = 15
+}
+zz_valyria_magic_emb_storm_magic_emb_gale_value = { # added to the success chance
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_emb_storm_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_emb_storm_magic_emb_gale_value_01 = { # strength of the modifier
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_emb_storm_magic_base_value
+			divide = 20
+			min = 1
+		}
+	}
+}
+
+# Mystery of Kindled Courage (Martial)
+zz_valyria_magic_fire_magic_emb_courage_cost = {
+	value = 15
+}
+zz_valyria_magic_fire_magic_emb_courage_value = { # added to the success chance
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_fire_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_fire_magic_emb_courage_value_01 = { # strength of the modifier
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_fire_magic_base_value
+			divide = 20
+			min = 1
+		}
+	}
+}

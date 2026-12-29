@@ -1,0 +1,5 @@
+﻿zz_emb_storm_magic_holding_construction_piety_cost = {
+	decimals = 0
+	percent = yes
+	hidden = no
+}

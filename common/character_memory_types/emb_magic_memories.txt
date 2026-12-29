@@ -1,0 +1,40 @@
+﻿zz_valyria_magic_emb_storm_magic_emb_gale = {
+	categories = { positive magic }
+	icon = "activity_zz_magic_education.dds"
+
+	description = {
+		desc = zz_valyria_magic_emb_storm_magic_emb_gale.memory_desc
+	}
+	second_perspective_description = {
+		desc = zz_valyria_magic_emb_storm_magic_emb_gale.memory_desc_second_perspective
+	}
+	third_perspective_description = {
+		desc = zz_valyria_magic_emb_storm_magic_emb_gale.memory_desc_third_perspective
+	}
+
+	participants = {  }
+
+	duration = {
+		years = 100000
+	}
+}
+zz_valyria_magic_fire_magic_emb_courage = {
+	categories = { positive magic fire_magic }
+	icon = "activity_zz_magic_education.dds"
+
+	description = {
+		desc = zz_valyria_magic_fire_magic_emb_courage.memory_desc
+	}
+	second_perspective_description = {
+		desc = zz_valyria_magic_fire_magic_emb_courage.memory_desc_second_perspective
+	}
+	third_perspective_description = {
+		desc = zz_valyria_magic_fire_magic_emb_courage.memory_desc_third_perspective
+	}
+
+	participants = {  }
+
+	duration = {
+		years = 100000
+	}
+}

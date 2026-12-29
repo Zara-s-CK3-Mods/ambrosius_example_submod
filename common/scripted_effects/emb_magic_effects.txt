@@ -1,0 +1,48 @@
+﻿# What a cast gives in the new school. Without skill gained here, the school could only be studied
+zz_valyria_on_cast_emb_storm_magic_effect = {
+	zz_valyria_gain_addon_school_experience = { SCHOOL = emb_storm XPGAIN = 1 XPGAIN_MAX = 1 }
+}
+
+# Mystery of the Gale (Prowess)
+zz_valyria_magic_emb_storm_magic_emb_gale_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$ }
+			scope:recipient = {
+				zz_valyria_magic_apply_character_modifier_effect = {
+					MODIFIER = zz_valyria_magic_emb_storm_magic_emb_gale_modifier
+					DURATION = 1
+					BOOSTED_DURATION = 2
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$ }
+		}
+	}
+}
+
+# Mystery of Kindled Courage (Martial)
+zz_valyria_magic_fire_magic_emb_courage_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$ }
+			scope:recipient = {
+				zz_valyria_magic_apply_character_modifier_effect = {
+					MODIFIER = zz_valyria_magic_fire_magic_emb_courage_modifier
+					DURATION = 1
+					BOOSTED_DURATION = 2
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$ }
+		}
+	}
+}

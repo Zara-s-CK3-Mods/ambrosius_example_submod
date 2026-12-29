@@ -1,0 +1,30 @@
+﻿# Example submod for Secrets of Ambrosius: a new school, Storm Magic, with one spell, and one new fire spell.
+# Everything is named with the author's prefix "emb". How it works: zz_valyria_spell_table.txt in Ambrosius
+
+# The hook. Only ever give it on_actions, so that several submods can use it at once
+zz_valyria_on_register_spells = {
+	on_actions = {
+		emb_register_magic
+	}
+}
+
+emb_register_magic = {
+	effect = {
+		zz_valyria_register_addon_school = { SCHOOL = emb_storm }
+		zz_valyria_register_addon_spell = { MAGIC = emb_storm NUMBER = emb_gale TARGET = human_only EVENT = emb_spells.1 STEP = emb_spells.1001 }
+		zz_valyria_register_addon_spell = { MAGIC = fire NUMBER = emb_courage TARGET = human_only EVENT = emb_spells.2 STEP = emb_spells.1002 }
+	}
+}
+
+# Finishes skill gains in the new school that only know it by its flag, such as studying
+zz_valyria_on_addon_school_gain = {
+	on_actions = {
+		emb_storm_school_gain
+	}
+}
+
+emb_storm_school_gain = {
+	effect = {
+		zz_valyria_finish_addon_school_gain_effect = { SCHOOL = emb_storm }
+	}
+}
